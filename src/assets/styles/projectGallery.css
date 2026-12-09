@@ -1,0 +1,370 @@
+.project-gallery {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 14px;
+}
+
+.project-gallery-heading {
+  margin: 0;
+  color: var(--color-text, #ffffff);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 600;
+}
+
+.project-gallery-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+
+  padding: 0;
+  margin: 0;
+  border: 1px solid #41494d;
+  border-radius: 14px;
+
+  overflow: hidden;
+  background: #181a1c;
+  cursor: zoom-in;
+  touch-action: pan-y;
+}
+
+.project-gallery-stage .project-gallery-image,
+.project-gallery-dialog-stage .project-gallery-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  transform: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.project-gallery-expand {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  color: #ffffff;
+  background: rgba(24, 26, 28, 0.88);
+
+  border: 1px solid #71717a;
+  border-radius: 10px;
+
+  pointer-events: none;
+}
+
+.project-gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-gallery-nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+
+  margin: 0;
+  padding: 0;
+
+  background: #25282b;
+  color: #ffffff;
+
+  border: 1px solid #52525b;
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.project-gallery-counter {
+  color: #d4d4d8;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-gallery-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  min-height: 88px;
+  text-align: center;
+}
+
+.project-gallery-caption h3 {
+  margin: 0;
+  color: var(--color-text, #ffffff);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  overflow-wrap: anywhere;
+}
+
+.project-gallery-caption p {
+  margin: 0;
+  color: #c6ced1;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.project-gallery-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.project-gallery-thumbnail {
+  position: relative;
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+
+  padding: 3px;
+  margin: 0;
+
+  border: 2px solid #41494d;
+  border-radius: 9px;
+
+  background: #181a1c;
+
+  opacity: 0.7;
+  cursor: pointer;
+  overflow: hidden;
+
+  transition:
+    border-color 180ms ease,
+    opacity 180ms ease;
+}
+
+.project-gallery-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  border-radius: 4px;
+}
+
+.project-gallery-thumbnail.is-active {
+  border-color: #d4d4d8;
+  opacity: 1;
+}
+
+.project-gallery-thumbnail-number {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+
+  padding: 3px 6px;
+
+  border-radius: 4px;
+  background: rgba(24, 26, 28, 0.88);
+
+  color: #ffffff;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.project-gallery-image-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+  min-height: 120px;
+
+  gap: 12px;
+  background: #181a1c;
+  color: #d4d4d8;
+}
+
+.project-gallery-image-fallback svg {
+  font-size: 2rem;
+}
+
+.project-gallery-stage:focus-visible,
+.project-gallery-nav-button:focus-visible,
+.project-gallery-thumbnail:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.project-gallery-dialog {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+
+  margin: 0;
+  padding: 16px;
+
+  box-sizing: border-box;
+
+  background: #101112;
+  color: #ffffff;
+
+  border: 0;
+  overflow: auto;
+}
+
+.project-gallery-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.92);
+}
+
+.project-gallery-dialog-content {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+.project-gallery-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-gallery-dialog-header h2 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  overflow-wrap: anywhere;
+}
+
+.project-gallery-dialog-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  overflow: hidden;
+  background: #101112;
+  touch-action: pan-y pinch-zoom;
+}
+
+/* Scrollable fullscreen for portrait screenshots. */
+.project-gallery-dialog-stage.is-portrait {
+  display: block;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-behavior: auto;
+  touch-action: pan-y pinch-zoom;
+}
+
+.project-gallery-dialog-stage.is-portrait .project-gallery-image {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  max-height: none;
+  margin-inline: auto;
+  object-fit: contain;
+  object-position: top center;
+}
+
+.project-gallery-dialog-stage.is-portrait:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+
+@keyframes project-gallery-fade-in {
+  from {
+    opacity: 0.4;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.project-gallery-fade {
+  animation: project-gallery-fade-in 240ms ease-out;
+}
+
+@media (hover: hover) {
+  .project-gallery-thumbnail:hover {
+    opacity: 1;
+    border-color: #d4d4d8;
+  }
+
+  .project-gallery-nav-button:hover {
+    background: #41494d;
+    border-color: #d4d4d8;
+  }
+}
+
+@media (max-width: 640px) {
+  .project-gallery {
+    gap: 12px;
+  }
+
+  .project-gallery-stage {
+    border-radius: 10px;
+  }
+
+  .project-gallery-thumbnails {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .project-gallery-caption {
+    min-height: 132px;
+  }
+
+  .project-gallery-expand {
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .project-gallery-dialog {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-gallery *,
+  .project-gallery-dialog * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

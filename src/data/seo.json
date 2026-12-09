@@ -1,0 +1,59 @@
+{
+  "name": "Tommy Payuk Allo",
+  "role": "Full Stack Developer",
+  "language": "en-US",
+  "locale": "en_US",
+  "sameAs": [
+    "https://github.com/payukallo",
+    "https://www.linkedin.com/in/tommy-payuk-allo-8123b0172/"
+  ],
+  "pages": {
+    "/": {
+      "title": "Tommy Payuk Allo — Full Stack Developer",
+      "description": "Building end-to-end web applications, from design to deployment, with a focus on performance, security, and user experience.",
+      "image": "/images/social/portfolio.jpg"
+    },
+    "/about": {
+      "title": "About Me — Tommy Payuk Allo",
+      "description": "Explore Tommy Payuk Allo's profile, education, professional experience, and full stack development journey.",
+      "image": "/images/social/portfolio.jpg"
+    },
+    "/projects/chill": {
+      "title": "CHILL Project — Tommy Payuk Allo",
+      "description": "A full-featured streaming platform to watch movies and series, built with a modern tech stack and a focus on great user experience.",
+      "image": "/images/social/chill-project.jpg",
+      "application": {
+        "name": "CHILL Project",
+        "category": "EntertainmentApplication",
+        "operatingSystem": "Web",
+        "applicationUrl": "https://chill-project-swart.vercel.app/"
+      }
+    },
+    "/projects/to-do-list": {
+      "title": "To Do List — Tommy Payuk Allo",
+      "description": "A responsive task management web application with priority-based organization, persistent browser storage, and accessible user interactions.",
+      "image": "/images/social/to-do-list.jpg",
+      "application": {
+        "name": "To Do List",
+        "category": "ProductivityApplication",
+        "operatingSystem": "Web",
+        "applicationUrl": "https://to-do-list-puce-sigma-78.vercel.app/"
+      }
+    },
+    "/projects/portfolio": {
+      "title": "Developer Portfolio — Tommy Payuk Allo",
+      "description": "A responsive developer portfolio built with React, TypeScript, and Vite, featuring asymmetric Bento layouts, interactive project galleries, accessible navigation, and documented software quality.",
+      "image": "/images/social/portfolio.jpg",
+      "application": {
+        "name": "Developer Portfolio",
+        "category": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "applicationUrl": "/"
+      }
+    }
+  },
+  "notFound": {
+    "title": "Page Not Found — Tommy Payuk Allo",
+    "description": "The requested page is not available."
+  }
+}

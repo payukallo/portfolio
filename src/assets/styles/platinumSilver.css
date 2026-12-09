@@ -1,0 +1,195 @@
+/*
+ * Platinum Silver
+ * Color-only theme overrides.
+ * Layout, typography and animation geometry preserved.
+ */
+
+:root {
+  --platinum-background: #181a1c;
+  --platinum-card: #f5f5f5;
+  --platinum-accent: #d4d4d8;
+  --platinum-card-accent: #52525b;
+  --platinum-card-text: #181a1c;
+  --platinum-card-secondary: #41494d;
+  --platinum-card-border: #d1d1d1;
+  --platinum-card-badge: #e8e8e8;
+  --platinum-card-hover: #dedede;
+}
+
+/* Shared light card palette */
+
+:is(
+  .featured-project-card,
+  .project-card,
+  .about-card,
+  .portfolio-value,
+  .skill-card,
+  .project-feature,
+  .project-detail-card,
+  .architecture-layer
+) {
+  --color-surface: var(--platinum-card);
+  --color-surface-dark: var(--platinum-card-badge);
+  --color-surface-hover: var(--platinum-card-hover);
+
+  --color-text: var(--platinum-card-text);
+  --color-text-secondary: var(--platinum-card-secondary);
+
+  --color-primary: var(--platinum-card-accent);
+  --color-primary-hover: #3f3f46;
+
+  --color-border: var(--platinum-card-border);
+
+  background-color: var(--platinum-card);
+  color: var(--platinum-card-text);
+  border-color: var(--platinum-card-border);
+}
+
+/* Card typography */
+
+:is(
+    .featured-project-card,
+    .project-card,
+    .about-card,
+    .skill-card,
+    .project-detail-card,
+    .architecture-layer
+  )
+  :is(h2, h3, h4) {
+  color: var(--platinum-card-text);
+}
+
+:is(
+    .featured-project-card,
+    .project-card,
+    .about-card,
+    .skill-card,
+    .project-detail-card,
+    .architecture-layer
+  )
+  p {
+  color: var(--platinum-card-secondary);
+}
+
+.project-detail-card li {
+  color: var(--platinum-card-secondary);
+}
+
+/* Dark silver accents inside light cards */
+
+:is(.featured-project-card, .project-card) .project-subtitle,
+.about-card .about-organization,
+.project-detail-card h2,
+.architecture-layer h3 {
+  color: var(--platinum-card-accent);
+}
+
+/* Technology badges inside cards */
+
+:is(
+    .featured-project-card,
+    .project-card,
+    .about-card,
+    .skill-card,
+    .project-detail-card,
+    .architecture-layer
+  )
+  .tech-badge {
+  background-color: var(--platinum-card-badge);
+  border-color: var(--platinum-card-border);
+  color: var(--platinum-card-text);
+}
+
+/* Icon containers */
+
+.about-card-icon,
+.skill-card-icon {
+  background-color: var(--platinum-card-badge);
+  color: var(--platinum-card-accent);
+}
+
+/* Project actions */
+
+:is(.featured-project-card, .project-card) .project-action {
+  color: var(--platinum-card-accent);
+}
+
+:is(.featured-project-card, .project-card) .project-action:hover {
+  color: #181a1c;
+}
+
+/* Testing counter */
+
+.portfolio-test-counter {
+  background-color: var(--platinum-card-badge);
+  border-color: var(--platinum-card-border);
+}
+
+.portfolio-test-label {
+  color: var(--platinum-card-secondary);
+}
+
+.portfolio-test-number {
+  color: var(--platinum-card-text);
+}
+
+.portfolio-test-status {
+  color: var(--platinum-card-accent);
+}
+
+/* Accessible text selection inside light cards */
+
+:is(
+  .featured-project-card,
+  .project-card,
+  .about-card,
+  .portfolio-value,
+  .skill-card,
+  .project-feature,
+  .project-detail-card,
+  .architecture-layer
+)::selection,
+:is(
+    .featured-project-card,
+    .project-card,
+    .about-card,
+    .portfolio-value,
+    .skill-card,
+    .project-feature,
+    .project-detail-card,
+    .architecture-layer
+  )
+  *::selection {
+  background-color: var(--platinum-card-accent);
+  color: #ffffff;
+}
+
+/* Original technology colors with light card contrast */
+
+:is(
+    .featured-project-card,
+    .project-card,
+    .about-card,
+    .portfolio-value,
+    .skill-card,
+    .project-feature,
+    .project-detail-card,
+    .architecture-layer
+  )
+  .tech-badge
+  svg[style*="rgb(255, 255, 255)"] {
+  color: #181a1c !important;
+}
+
+:is(
+    .featured-project-card,
+    .project-card,
+    .about-card,
+    .skill-card,
+    .project-detail-card,
+    .architecture-layer
+  )
+  .tech-badge
+  svg[color="#ffffff"] {
+  color: #181a1c !important;
+}

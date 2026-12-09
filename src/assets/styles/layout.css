@@ -1,0 +1,10 @@
+.main-content {
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding-top: var(--navbar-height);
+}
+
+.main-content--home {
+  padding-top: 0;
+}
