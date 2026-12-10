@@ -54,14 +54,15 @@ export const portfolioProject: Project = {
       id: "frontend",
       title: "Frontend Architecture",
       description:
-        "The frontend uses React, TypeScript, and Vite with reusable components, centralized project data, and dynamic routing.",
+        "The frontend uses React, TypeScript, and Vite with reusable presentation components, modular typed project data, custom hooks, and dynamic routing.",
       items: [
         "Reusable project cards and detail pages.",
         "Type-safe project and gallery interfaces.",
         "Dynamic project routing with React Router.",
-        "Centralized profile and project data.",
+        "Centralized profile data and modular project definitions.",
+        "Four custom hooks for navigation, galleries, scroll reveal, and counter animation.",
         "Shared navigation and layout components.",
-        "Separation of components, styles, and data.",
+        "Separation of presentation components, behavioral hooks, styles, and data.",
       ],
     },
     {
@@ -160,7 +161,7 @@ export const portfolioProject: Project = {
       id: "testing",
       title: "Testing & Quality Assurance",
       description:
-        "As of December 10, 2026, the documented portfolio verification recorded a cumulative total of 973 passed checks, including application development, initial production verification, unused CSS cleanup, CSS architecture refactoring, 13 pixel-identical visual regression scenarios, final local verification, documentation updates, and release security review.",
+        "As of December 10, 2026, the documented portfolio verification recorded a cumulative total of 1200 passed checks, including application development, CSS optimization and refactoring, 13 pixel-identical CSS visual regression scenarios, modular project data, custom hook extraction, runtime verification, GitHub publication, and final production acceptance.",
       items: [
         "Incremental functional and integration verification.",
         "Responsive browser verification.",
@@ -171,7 +172,10 @@ export const portfolioProject: Project = {
         "Scroll Reveal Repeat verification.",
         "Zero warnings and errors in the latest strict lint.",
         "Successful TypeScript and production build.",
-        "Byte-identical JavaScript and CSS after formatting.",
+        "53 runtime checks across three refactored custom hooks.",
+        "Counter observer, event listener, and animation frame cleanup verification.",
+        "Byte-identical local and production JavaScript and CSS assets.",
+        "Final production smoke testing: 12/12 passed.",
         "Pre-publication security review.",
         "Cumulative checks rather than unique test cases.",
       ],
@@ -203,7 +207,7 @@ export const portfolioProject: Project = {
     {
       title: "Application & Data Layer",
       description:
-        "Dynamic routing, reusable components, typed project data, interactive galleries, and viewport-aware behavior.",
+        "Dynamic routing, modular typed project definitions, shared project registry, and custom hooks for navigation, gallery interactions, and viewport-aware behavior.",
       technologies: ["React", "React Router", "TypeScript"],
     },
     {

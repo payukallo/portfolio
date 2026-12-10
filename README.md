@@ -16,9 +16,9 @@ responsive image galleries, and viewport-triggered animations.
 - **Production branch:** main
 - **Architecture:** Static frontend
 
-The initial production deployment has been published and verified.
-The latest CSS refactoring and documentation updates are pending
-publication and production acceptance.
+The portfolio has been published to production.
+CSS architecture refactoring, modular project data, and custom
+hook extraction have completed production acceptance.
 
 ## Featured Projects
 
@@ -122,6 +122,12 @@ type definitions, and styling.
     │   │   ├── projects/
     │   │   └── skills/
     │   ├── data/
+    │   │   ├── projects/
+    │   │   │   ├── chill.ts
+    │   │   │   ├── todo.ts
+    │   │   │   ├── portfolio.ts
+    │   │   │   └── index.ts
+    │   │   └── projects.ts
     │   ├── layouts/
     │   ├── pages/
     │   ├── routes/
@@ -131,6 +137,45 @@ type definitions, and styling.
     ├── package-lock.json
     ├── vercel.json
     └── README.md
+
+### Modular Project Data
+
+Project definitions are organized into separate typed modules
+under `src/data/projects/`.
+
+| Module | Responsibility |
+| --- | --- |
+| chill.ts | CHILL project definition |
+| todo.ts | To Do List project definition |
+| portfolio.ts | Developer Portfolio project definition |
+| index.ts | Shared project registry |
+| ../projects.ts | Compatibility re-export for existing consumers |
+
+Gallery image definitions remain in their dedicated data files.
+The SEO configuration and generation engine remain independent.
+
+### Custom Hooks
+
+| Hook | Responsibility |
+| --- | --- |
+| useScrollReveal.ts | Viewport-aware reveal animations |
+| useProjectGallery.ts | Gallery navigation, fullscreen previews, keyboard and touch interactions |
+| useNavbar.ts | Navigation state, section detection, mobile menu and event lifecycle |
+| useAnimatedTestCounter.ts | Counter animation, reduced motion, observer and resource cleanup |
+
+The presentation components retain JSX rendering and styling,
+while custom hooks manage their associated behavior.
+
+| Component | Before | After |
+| --- | ---: | ---: |
+| ProjectGallery.tsx | 425 lines | 286 lines |
+| Navbar.tsx | 213 lines | 138 lines |
+| AnimatedTestCounter.tsx | 162 lines | 33 lines |
+| **Total** | **800 lines** | **457 lines** |
+
+Presentation component lines were reduced by 42.88%.
+This is a separation-of-concerns improvement, not a claim
+that total application source code decreased by 42.88%.
 
 ## CSS Architecture
 
@@ -271,7 +316,7 @@ responsive motion adjustments, and reduced-motion preferences.
 
 ## Testing and Quality Assurance
 
-Latest local verification record: December 10, 2026.
+Latest release verification snapshot: December 10, 2026.
 
 ### Cumulative Verification
 
@@ -279,8 +324,8 @@ Latest local verification record: December 10, 2026.
 | --- | ---: |
 | CHILL Project | 515 |
 | To Do List | 140 |
-| Developer Portfolio | 973 |
-| **Combined total** | **1,628** |
+| Developer Portfolio | 1,200 |
+| **Combined total** | **1,855** |
 
 These figures represent cumulative documented passed checks
 across development, functional testing, integration testing,
@@ -310,6 +355,17 @@ automated test cases.
 | Final local verification | 964 |
 | Release documentation | 968 |
 | Release security review | 973 |
+| Previous release acceptance | 1,014 |
+| Project data modularization and local commit | 1,041 |
+| Gallery hook verification and build | 1,082 |
+| Navbar hook verification | 1,117 |
+| Animated counter hook verification | 1,151 |
+| Combined production build | 1,161 |
+| Pre-commit verification | 1,166 |
+| Custom hook local commit | 1,172 |
+| GitHub publication | 1,180 |
+| Production asset verification | 1,188 |
+| Final production acceptance | 1,200 |
 
 ### Visual Regression
 
@@ -371,12 +427,55 @@ The initial published deployment completed:
 | Browser smoke testing | 5 | 0 |
 | **Total** | **18** | **0** |
 
-These results apply to the initial verified deployment,
-not the unpublished CSS refactoring release.
+These results are historical and apply to the initial
+verified deployment rather than the latest release.
 
 Initial verified production commit:
 
     0989ade29a691155749b65fba5b9748c7c5e9670
+
+### Custom Hook Verification
+
+| Verification Group | Gallery | Navbar | Counter |
+| --- | ---: | ---: | ---: |
+| Logic extraction | 9/9 | 9/9 | 9/9 |
+| Static verification | 6/6 | 8/8 | 10/10 |
+| Runtime verification | 20/20 | 18/18 | 15/15 |
+| Individual production build | 6/6 | - | - |
+| Total documented passed checks | 41 | 35 | 34 |
+
+The three hook refactoring workstreams recorded 110 passed
+checks, including 53 runtime checks.
+
+Counter observer, media query listener, and animation frame
+cleanup were verified after component unmount.
+An initial instrumentation mismatch was traced to another
+hook sharing the same callback name and corrected without
+changing application source code.
+
+### Latest Production Acceptance
+
+| Verification Group | Result |
+| --- | --- |
+| Combined production build | 10/10 PASS |
+| Pre-commit verification | 5/5 PASS |
+| Selective staging and local commit | 6/6 PASS |
+| GitHub publication | 8/8 PASS |
+| Production asset verification | 8/8 PASS |
+| Final production smoke testing | 12/12 PASS |
+| Observed browser and HTTP resource errors | 0 |
+
+The production smoke test verified all five public routes,
+the project catalog, project counters, gallery interaction,
+mobile navigation, HTTP 404 handling, SEO metadata,
+sitemap, and robots.txt.
+
+Production JavaScript and CSS matched the local build
+byte-for-byte and by SHA256.
+
+Verified application release commit:
+
+    4a512fea346390a4416aa5e7aa1cfbe4e1b0bc74
 
 ## Production Build
 
@@ -385,9 +484,9 @@ Latest verified local build:
 | Property | Result |
 | --- | --- |
 | Vite version | 8.4.1 |
-| Modules transformed | 76 |
-| Vite build duration | 277 ms |
-| Oxlint files checked | 46 |
+| Modules transformed | 83 |
+| Vite build duration | 264 ms |
+| Historical full-project Oxlint files checked | 46 |
 | Oxlint rules | 116 |
 | Lint warnings | 0 |
 | Lint errors | 0 |
@@ -399,14 +498,19 @@ Latest verified local build:
 
 | Asset | Uncompressed | Gzip |
 | --- | ---: | ---: |
-| JavaScript | 351.40 kB | 112.79 kB |
-| CSS | 59.48 kB | 9.43 kB |
+| JavaScript | 352.55 kB | 113.21 kB |
+| CSS | 59.48 kB | 9.44 kB |
 | HTML | 1.22 kB | 0.55 kB |
-| **Total** | **412.10 kB** | **122.77 kB** |
+| **Total** | **413.25 kB** | **123.20 kB** |
 
 These totals use rounded asset measurements and exclude
 images, additional route-specific HTML, fonts, and other
 public resources.
+
+The combined release contained 352,546 bytes of JavaScript
+and 59,478 bytes of CSS. JavaScript increased by 0.2987%
+relative to the previous production release, while CSS
+remained unchanged in size.
 
 Build duration is a local compilation measurement,
 not a page loading performance measurement.
@@ -471,8 +575,13 @@ and deferred sitemap generation.
 The initial production deployment previously passed
 SEO verification for five public routes.
 
-Latest production SEO configuration and behavior must
-be verified again after publication of this release.
+The latest verified application release passed SEO checks
+for five public routes, including canonical URLs,
+Open Graph metadata, unique titles and descriptions,
+production sitemap, and robots.txt.
+
+Production indexing is permitted. Actual search engine
+indexing has not been independently confirmed.
 
 ## Security and Accessibility
 
@@ -541,9 +650,14 @@ Preview the production build:
 | Final local verification | 7/7 PASS |
 | Release documentation | Updated |
 | Release security review | 5/5 PASS |
-| Latest Git commit and push | Pending |
-| Updated production deployment | Pending |
-| Updated production smoke testing | Pending |
+| CSS whitespace cleanup | Completed |
+| Project data modularization | Completed |
+| Custom hook refactoring | Completed |
+| Combined production build | 10/10 PASS |
+| Latest Git commit and push | Completed |
+| Updated production deployment | Asset parity verified |
+| Updated production smoke testing | 12/12 PASS |
+| Application release acceptance | Completed |
 
 ## Verification Scope and Limitations
 
@@ -556,12 +670,20 @@ Preview the production build:
   with their component overrides to preserve cascade order.
 - Historical performance benchmarks predate the redesign.
 - Latest production field performance is not available.
-- Production acceptance of the current local release is pending.
-- The release verification snapshot is 973 Portfolio
-  checks and 1,628 combined checks. Subsequent release
-  checks are recorded separately.
-- The application counter is synchronized in source;
-  runtime and production confirmation remain pending.
+- The application refactoring release completed production
+  acceptance with 12/12 passed smoke checks.
+- The frozen verification snapshot is 1,200 Portfolio
+  checks and 1,855 combined checks. Later documentation
+  synchronization checks are excluded from this snapshot.
+- The previous production counter was verified at 973.
+  This documentation update changes the source snapshot
+  to 1,200; deployment verification is performed separately.
+- Mobile interactions were tested using browser emulation,
+  not physical mobile devices.
+- Production asset parity was verified; deployment commit
+  metadata was not independently checked in the dashboard.
+- Resource cleanup verification covered the instrumented
+  counter resources, not all possible application memory leaks.
 - Technical SEO readiness does not guarantee search indexing.
 
 ## Author
