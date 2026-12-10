@@ -1,7 +1,6 @@
 import { Container } from "../components/common/Container";
 import { SectionTitle } from "../components/common/SectionTitle";
 import { ProjectCard } from "../components/projects/ProjectCard";
-
 import { projects } from "../data/projects";
 
 export function ProjectsPage() {

@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-
 import { FaGithub, FaArrowRight, FaExternalLinkAlt } from "react-icons/fa";
 
 interface ProjectActionsProps {

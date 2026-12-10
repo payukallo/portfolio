@@ -1,0 +1,261 @@
+/* =========================================
+   BENTO HOMEPAGE PROJECTS
+   ========================================= */
+
+.featured-project-list.bento-projects {
+  display: grid;
+
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+
+  gap: var(--bento-gap);
+  align-items: start;
+}
+
+.bento-projects > .featured-project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  gap: 20px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  padding: var(--bento-padding);
+
+  border-radius: var(--bento-radius);
+
+  background-color: var(--bento-card-background);
+  color: var(--bento-card-text);
+
+  box-sizing: border-box;
+
+  transition:
+    translate 250ms ease,
+    box-shadow 250ms ease,
+    border-color 250ms ease;
+}
+
+/* Responsive project preview */
+
+.bento-projects .bento-project-image {
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  border-radius: var(--bento-radius);
+  overflow: hidden;
+
+  aspect-ratio: 4 / 3;
+}
+
+.bento-projects .bento-project-image .project-thumbnail {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  aspect-ratio: 4 / 3;
+
+  overflow: hidden;
+  border-radius: var(--bento-radius);
+}
+
+.bento-projects .bento-project-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  transition: transform var(--bento-image-duration) ease;
+}
+
+/* Project content */
+
+.bento-projects .featured-project-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.bento-projects .project-title {
+  margin: 0;
+  min-width: 0;
+}
+
+.bento-projects .bento-project-title-link {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  color: inherit;
+  text-decoration: none;
+
+  min-width: 0;
+}
+
+.bento-project-title-link span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bento-project-title-link svg {
+  flex-shrink: 0;
+
+  font-size: 0.65em;
+
+  transition: transform 250ms ease;
+}
+
+.bento-projects .project-subtitle,
+.bento-projects .project-description {
+  margin: 0;
+}
+
+.bento-projects .tech-list {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  min-width: 0;
+}
+
+/* Project action links */
+
+.bento-projects .bento-project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 12px;
+
+  padding-top: 16px;
+
+  border-top: 1px solid #d1d1d1;
+}
+
+.bento-projects .bento-project-action {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 44px;
+  max-width: 100%;
+
+  padding: 10px 14px;
+
+  border: 1px solid #181a1c;
+  border-radius: var(--bento-radius);
+
+  font-size: 0.875rem;
+  line-height: 1.4;
+
+  text-decoration: none;
+
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease;
+}
+
+.bento-projects .bento-code-action {
+  background-color: transparent;
+  color: #181a1c;
+}
+
+.bento-projects .bento-live-action {
+  background-color: #181a1c;
+  color: #f5f5f5;
+}
+
+.bento-project-action svg {
+  flex-shrink: 0;
+}
+
+.bento-project-action .bento-action-arrow {
+  font-size: 0.75em;
+  transition: transform 250ms ease;
+}
+
+/* Hover interactions */
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-projects .featured-project-card:hover {
+    translate: 0 var(--bento-hover-lift);
+    box-shadow: 0 12px 30px rgb(0 0 0 / 15%);
+  }
+
+  .bento-projects .bento-project-image:hover img {
+    transform: scale(1.04);
+  }
+
+  .bento-project-title-link:hover svg,
+  .bento-project-action:hover .bento-action-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  .bento-projects .bento-code-action:hover {
+    background-color: #181a1c;
+    color: #f5f5f5;
+  }
+
+  .bento-projects .bento-live-action:hover {
+    background-color: #41494d;
+    border-color: #41494d;
+  }
+}
+
+/* Keyboard navigation */
+
+.bento-projects a:focus-visible {
+  outline: 2px solid #52525b;
+  outline-offset: 4px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .featured-project-list.bento-projects {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bento-gap);
+  }
+
+  .bento-projects > .featured-project-card {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-projects .featured-project-card,
+  .bento-projects .bento-project-image img,
+  .bento-projects .bento-project-action,
+  .bento-projects .bento-project-action svg,
+  .bento-projects .bento-project-title-link svg {
+    transition: none !important;
+  }
+
+  .bento-projects .featured-project-card:hover {
+    translate: none !important;
+  }
+
+  .bento-projects .bento-project-image:hover img,
+  .bento-projects .bento-project-action:hover svg,
+  .bento-projects .bento-project-title-link:hover svg {
+    transform: none !important;
+  }
+}

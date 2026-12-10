@@ -1,13 +1,11 @@
+import "../assets/styles/layout.css";
+import "../assets/styles/accessibility.css";
 import { useScrollReveal } from "../components/hooks/useScrollReveal";
 import { PortfolioFooter } from "./PortfolioFooter";
 import { Outlet, useLocation } from "react-router-dom";
-
 import { Navbar } from "./Navbar";
 import { ScrollToTop } from "../components/common/ScrollToTop";
 import { PageMetadata } from "../components/common/PageMetadata";
-
-import "../assets/styles/layout.css";
-import "../assets/styles/accessibility.css";
 
 export function MainLayout() {
   const { pathname } = useLocation();

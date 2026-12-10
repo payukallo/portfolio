@@ -1,23 +1,17 @@
 import { useEffect, useState } from "react";
-
 import { Link, useLocation } from "react-router-dom";
-
 import { FaArrowUpRightFromSquare, FaBars, FaXmark } from "react-icons/fa6";
-
 import { cvUrl } from "../data/cv";
 
 export function Navbar() {
   const location = useLocation();
 
   const [projectVisible, setProjectVisible] = useState(false);
-
   const [contactVisible, setContactVisible] = useState(false);
-
   const [menuOpen, setMenuOpen] = useState(false);
 
   const isHome = location.pathname === "/";
   const isAbout = location.pathname === "/about";
-
   const isProjectDetail = location.pathname.startsWith("/projects/");
 
   useEffect(() => {
@@ -27,13 +21,9 @@ export function Navbar() {
           .height ?? 72;
 
       const project = document.getElementById("project");
-
       const contact = document.getElementById("contact");
-
       const projectRect = project?.getBoundingClientRect();
-
       const contactRect = contact?.getBoundingClientRect();
-
       const offset = navbarHeight + 32;
 
       setProjectVisible(
@@ -56,12 +46,10 @@ export function Navbar() {
     updateNavigation();
 
     window.addEventListener("scroll", updateNavigation, { passive: true });
-
     window.addEventListener("resize", updateNavigation);
 
     return () => {
       window.removeEventListener("scroll", updateNavigation);
-
       window.removeEventListener("resize", updateNavigation);
     };
   }, [location.pathname, location.key]);

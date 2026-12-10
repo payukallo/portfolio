@@ -1,9 +1,8 @@
+import "../../assets/styles/projectGallery.css";
 import { useEffect, useId, useRef, useState } from "react";
-
 import type { KeyboardEvent, PointerEvent } from "react";
-
 import { createPortal } from "react-dom";
-
+import type { GalleryImage } from "../../types/gallery";
 import {
   FaChevronLeft,
   FaChevronRight,
@@ -11,10 +10,6 @@ import {
   FaTimes,
   FaImage,
 } from "react-icons/fa";
-
-import type { GalleryImage } from "../../types/gallery";
-
-import "../../assets/styles/projectGallery.css";
 
 interface ProjectGalleryProps {
   images: readonly GalleryImage[];
@@ -85,19 +80,13 @@ function PreviewImage({
 
 function GalleryContent({ images }: ProjectGalleryProps) {
   const [active, setActive] = useState(0);
-
   const [hasNavigated, setHasNavigated] = useState(false);
-
   const [isOpen, setIsOpen] = useState(false);
 
   const dialogRef = useRef<HTMLDialogElement>(null);
-
   const dialogStageRef = useRef<HTMLDivElement>(null);
-
   const expandRef = useRef<HTMLButtonElement>(null);
-
   const closeRef = useRef<HTMLButtonElement>(null);
-
   const gesture = useRef<{
     id: number;
     x: number;
@@ -105,13 +94,10 @@ function GalleryContent({ images }: ProjectGalleryProps) {
   } | null>(null);
 
   const suppressClick = useRef(false);
-
   const titleId = useId();
-
   const dialogTitleId = useId();
 
   const total = images.length;
-
   const current = images[active] ?? images[0];
 
   const isPortrait = current.height > current.width;
@@ -233,7 +219,6 @@ function GalleryContent({ images }: ProjectGalleryProps) {
     }
 
     const dx = event.clientX - start.x;
-
     const dy = event.clientY - start.y;
 
     if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.3) {

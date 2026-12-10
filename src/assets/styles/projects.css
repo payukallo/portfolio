@@ -119,7 +119,6 @@
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
-
   transition: border-color var(--transition-fast);
 }
 
@@ -159,10 +158,7 @@
   color: var(--color-primary);
 }
 
-.project-card .project-subtitle {
-  font-size: var(--font-size-sm);
-}
-
+.project-card .project-subtitle,
 .project-card .project-description {
   font-size: var(--font-size-sm);
 }

@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { FaGithub, FaGlobe, FaArrowUpRightFromSquare } from "react-icons/fa6";
-
 import type { Project } from "../../types/project";
 import { ProjectThumbnail } from "./ProjectThumbnail";
 import { TechBadge } from "../common/TechBadge";
@@ -35,7 +34,6 @@ export function FeaturedProjectCard({
   const detailUrl = `/projects/${encodeURIComponent(project.slug)}`;
 
   const motion = motionVariants[index % motionVariants.length];
-
   const layout = layoutVariants[index % layoutVariants.length];
 
   return (

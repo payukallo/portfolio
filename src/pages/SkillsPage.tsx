@@ -1,9 +1,7 @@
 import { Container } from "../components/common/Container";
 import { SectionTitle } from "../components/common/SectionTitle";
 import { SkillCard } from "../components/skills/SkillCard";
-
 import { skills } from "../data/skills";
-
 import "../assets/styles/skills.css";
 
 export function SkillsPage() {

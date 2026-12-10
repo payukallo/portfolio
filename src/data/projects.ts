@@ -494,7 +494,7 @@ export const projects: Project[] = [
         id: "testing",
         title: "Testing & Quality Assurance",
         description:
-          "As of December 10, 2026, the documented portfolio verification recorded a cumulative total of 892 passed checks, including eight targeted self-showcase integration checks and 18 production verification checks covering HTTP routing, SEO, and browser smoke testing.",
+          "As of December 10, 2026, the documented portfolio verification recorded a cumulative total of 973 passed checks, including application development, initial production verification, unused CSS cleanup, CSS architecture refactoring, 13 pixel-identical visual regression scenarios, final local verification, documentation updates, and release security review.",
         items: [
           "Incremental functional and integration verification.",
           "Responsive browser verification.",

@@ -18,9 +18,7 @@ export function ProjectThumbnail({
   sizes,
 }: ProjectThumbnailProps) {
   const thumbnailSrc = imageUrl ?? project.imageUrl;
-
   const [failedImage, setFailedImage] = useState<string | undefined>();
-
   const showImage = thumbnailSrc && failedImage !== thumbnailSrc;
 
   return (

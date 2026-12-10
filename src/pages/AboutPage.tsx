@@ -1,12 +1,8 @@
 import type { IconType } from "react-icons";
-
 import { FaGraduationCap, FaBriefcase, FaCode } from "react-icons/fa";
-
 import { Container } from "../components/common/Container";
 import { SectionTitle } from "../components/common/SectionTitle";
-
 import { profile } from "../data/profile";
-
 import "../assets/styles/about.css";
 
 const experienceIcons: Record<string, IconType> = {

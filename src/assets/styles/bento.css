@@ -1,0 +1,230 @@
+/* =========================================
+   PORTFOLIO BENTO DESIGN SYSTEM
+   ========================================= */
+
+:root {
+  --bento-gap: 48px;
+  --bento-offset: 32px;
+  --bento-padding: 24px;
+  --bento-radius: 6px;
+
+  --bento-background: #181a1c;
+  --bento-card-background: #f5f5f5;
+  --bento-card-text: #181a1c;
+  --bento-chrome-background: #282b2e;
+
+  --bento-hover-lift: -5px;
+  --bento-hover-duration: 250ms;
+  --bento-image-duration: 400ms;
+  --bento-easing: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Shared layout foundation */
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--bento-gap);
+  align-items: start;
+}
+
+.bento-grid > * {
+  min-width: 0;
+}
+
+.bento-span-4 {
+  grid-column: span 4;
+}
+
+.bento-span-5 {
+  grid-column: span 5;
+}
+
+.bento-span-7 {
+  grid-column: span 7;
+}
+
+.bento-span-8 {
+  grid-column: span 8;
+}
+
+.bento-offset {
+  margin-top: var(--bento-offset);
+}
+
+/* Shared card appearance */
+
+.bento-card {
+  min-width: 0;
+  padding: var(--bento-padding);
+  border-radius: var(--bento-radius);
+  background-color: var(--bento-card-background);
+  color: var(--bento-card-text);
+  overflow-wrap: anywhere;
+
+  transition:
+    translate var(--bento-hover-duration) ease,
+    box-shadow var(--bento-hover-duration) ease;
+}
+
+/* Opt-in entrance animations */
+
+[data-reveal][data-bento-motion] {
+  --bento-motion-x: 0px;
+  --bento-motion-y: 0px;
+  --bento-motion-scale: 1;
+  --bento-motion-blur: 0px;
+  --bento-motion-mask: inset(0);
+  --bento-motion-duration: 700ms;
+}
+
+[data-reveal][data-bento-motion="left"] {
+  --bento-motion-x: -32px;
+  --bento-motion-duration: 700ms;
+}
+
+[data-reveal][data-bento-motion="right"] {
+  --bento-motion-x: 32px;
+  --bento-motion-duration: 750ms;
+}
+
+[data-reveal][data-bento-motion="up"] {
+  --bento-motion-y: 32px;
+  --bento-motion-duration: 650ms;
+}
+
+[data-reveal][data-bento-motion="scale"] {
+  --bento-motion-scale: 0.85;
+  --bento-motion-duration: 650ms;
+}
+
+[data-reveal][data-bento-motion="mask"] {
+  --bento-motion-mask: inset(0 100% 0 0);
+  --bento-motion-duration: 800ms;
+}
+
+[data-reveal][data-bento-motion="blur"] {
+  --bento-motion-y: 12px;
+  --bento-motion-blur: 6px;
+  --bento-motion-duration: 700ms;
+}
+
+[data-reveal][data-bento-motion="fade"] {
+  --bento-motion-duration: 500ms;
+}
+
+/* Pending state */
+
+[data-reveal][data-bento-motion].reveal-pending:not(:focus-within) {
+  opacity: 0;
+  transform: translate3d(var(--bento-motion-x), var(--bento-motion-y), 0)
+    scale(var(--bento-motion-scale));
+
+  filter: blur(var(--bento-motion-blur));
+  clip-path: var(--bento-motion-mask);
+}
+
+/* Entrance animation */
+
+[data-reveal][data-bento-motion].reveal-visible {
+  animation: portfolio-bento-reveal var(--bento-motion-duration)
+    var(--bento-easing) var(--reveal-delay, 0ms) backwards;
+}
+
+@keyframes portfolio-bento-reveal {
+  from {
+    opacity: 0;
+
+    transform: translate3d(var(--bento-motion-x), var(--bento-motion-y), 0)
+      scale(var(--bento-motion-scale));
+
+    filter: blur(var(--bento-motion-blur));
+    clip-path: var(--bento-motion-mask);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+  }
+}
+
+/* Keyboard accessibility */
+
+[data-reveal][data-bento-motion].reveal-static,
+[data-reveal][data-bento-motion]:focus-within {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  clip-path: none;
+  animation: none;
+}
+
+/* Hover effects */
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-card.reveal-visible:hover,
+  .bento-card.reveal-static:hover,
+  .bento-card:not([data-reveal]):hover {
+    translate: 0 var(--bento-hover-lift);
+    box-shadow: 0 12px 30px rgb(0 0 0 / 15%);
+  }
+}
+
+/* Tablet layout */
+
+@media (max-width: 1024px) {
+  :root {
+    --bento-gap: 32px;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+  :root {
+    --bento-gap: 24px;
+    --bento-offset: 0px;
+  }
+
+  .bento-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bento-grid > * {
+    grid-column: 1 / -1;
+  }
+
+  [data-reveal][data-bento-motion="left"],
+  [data-reveal][data-bento-motion="right"] {
+    --bento-motion-x: 0px;
+    --bento-motion-y: 14px;
+  }
+
+  [data-reveal][data-bento-motion="up"] {
+    --bento-motion-y: 16px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal][data-bento-motion],
+  [data-reveal][data-bento-motion].reveal-pending,
+  [data-reveal][data-bento-motion].reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+
+  .bento-card {
+    transition: none !important;
+  }
+
+  .bento-card:hover {
+    translate: none !important;
+  }
+}

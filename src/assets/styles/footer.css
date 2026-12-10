@@ -1,0 +1,111 @@
+/* =========================================
+   BACK TO TOP CIRCLE FINAL
+   ========================================= */
+
+.contact-back-to-top.editorial-back-to-top svg {
+  width: 28px;
+  height: 28px;
+
+  min-width: 28px;
+  min-height: 28px;
+
+  max-width: 28px;
+  max-height: 28px;
+
+  padding: 6px;
+  box-sizing: border-box;
+
+  flex-shrink: 0;
+
+  background-color: #282b2e;
+  border-radius: 50%;
+
+  color: #f5f5f5;
+}
+
+/* =========================================
+   CONTACT BACK TO TOP LAYOUT
+   ========================================= */
+
+.editorial-contact-description-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  gap: 24px;
+}
+
+.contact-back-to-top.editorial-back-to-top {
+  position: static;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+  flex-shrink: 0;
+
+  width: auto;
+  height: auto;
+  min-height: 44px;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  color: #d1d5db;
+  font-size: 1rem;
+  font-weight: 500;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition: color 250ms ease;
+}
+
+.contact-back-to-top.editorial-back-to-top svg {
+  transition:
+    transform 250ms ease,
+    background-color 250ms ease;
+}
+
+.contact-back-to-top:focus-visible {
+  outline: 2px solid #f5f5f5;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-back-to-top.editorial-back-to-top:hover {
+    background: transparent;
+    color: #ffffff;
+  }
+
+  .contact-back-to-top.editorial-back-to-top:hover svg {
+    background-color: #383c40;
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 768px) {
+  .editorial-contact-description-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .contact-back-to-top.editorial-back-to-top {
+    margin-left: auto;
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-back-to-top,
+  .contact-back-to-top svg {
+    transition: none !important;
+    transform: none !important;
+  }
+}

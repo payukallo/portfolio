@@ -1,12 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
-
 import { getSeo } from "../src/data/seo-core.mjs";
 
 const DIST = path.resolve("dist");
-
 const config = JSON.parse(fs.readFileSync("src/data/seo.json", "utf8"));
-
 const raw = process.env.SITE_URL?.trim() ?? "";
 
 let origin = "";
@@ -173,5 +170,4 @@ if (origin) {
 fs.writeFileSync(path.join(DIST, "robots.txt"), robots.join("\n") + "\n");
 
 console.log("SEO | Generated robots.txt");
-
 console.log(`SEO | Indexing: ${origin ? "ENABLED" : "DISABLED"}`);

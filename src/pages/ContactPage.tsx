@@ -1,8 +1,6 @@
 import { Container } from "../components/common/Container";
 import { SocialLink } from "../components/contact/SocialLink";
-
 import { profile } from "../data/profile";
-
 import "../assets/styles/contact.css";
 
 export function ContactPage() {

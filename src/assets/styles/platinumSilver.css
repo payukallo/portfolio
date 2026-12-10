@@ -31,13 +31,10 @@
   --color-surface: var(--platinum-card);
   --color-surface-dark: var(--platinum-card-badge);
   --color-surface-hover: var(--platinum-card-hover);
-
   --color-text: var(--platinum-card-text);
   --color-text-secondary: var(--platinum-card-secondary);
-
   --color-primary: var(--platinum-card-accent);
   --color-primary-hover: #3f3f46;
-
   --color-border: var(--platinum-card-border);
 
   background-color: var(--platinum-card);

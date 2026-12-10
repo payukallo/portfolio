@@ -6,7 +6,7 @@ import "./assets/styles/components.css";
 import "./assets/styles/responsive.css";
 import "./assets/styles/projects.css";
 import "./assets/styles/portfolioRedesign.css";
-import "./assets/styles/portfolioAnimations.css";
+import "./assets/styles/portfolioOverrides.css";
 import "./assets/styles/platinumSilver.css";
 
 createRoot(document.getElementById("root")!).render(

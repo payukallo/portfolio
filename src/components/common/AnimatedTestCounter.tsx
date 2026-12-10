@@ -10,16 +10,12 @@ export function AnimatedTestCounter({ description }: AnimatedTestCounterProps) {
   );
 
   const total = match ? Number(match[1]) : 0;
-
   const counterRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const element = counterRef.current;
-
     if (!element || total <= 0) return;
-
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
     const duration = 1300;
 
     let frame = 0;
@@ -57,9 +53,7 @@ export function AnimatedTestCounter({ description }: AnimatedTestCounterProps) {
       previousTime = timestamp;
 
       const progress = Math.min(elapsed / duration, 1);
-
       const eased = 1 - Math.pow(1 - progress, 3);
-
       element.textContent = String(Math.round(total * eased));
 
       if (progress >= 1) {

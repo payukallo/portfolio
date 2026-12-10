@@ -2,18 +2,12 @@
   position: fixed;
   top: var(--space-3);
   left: var(--space-3);
-
   z-index: calc(var(--z-navbar) + 10);
-
   padding: var(--space-3) var(--space-4);
-
   transform: translateY(-200%);
-
   background-color: var(--color-primary);
   color: var(--color-background);
-
   border-radius: var(--radius-md);
-
   font-weight: 600;
   text-decoration: none;
 }

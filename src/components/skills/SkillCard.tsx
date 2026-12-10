@@ -1,5 +1,6 @@
 import type { IconType } from "react-icons";
-
+import type { SkillGroup } from "../../types/skill";
+import { TechBadge } from "../common/TechBadge";
 import {
   FaDesktop,
   FaServer,
@@ -7,9 +8,6 @@ import {
   FaTools,
   FaCode,
 } from "react-icons/fa";
-
-import type { SkillGroup } from "../../types/skill";
-import { TechBadge } from "../common/TechBadge";
 
 const groupIcons: Record<string, IconType> = {
   frontend: FaDesktop,

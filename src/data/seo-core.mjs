@@ -4,11 +4,8 @@ export function normalizePath(path) {
 
 export function getSeo(config, pathname, origin = "") {
   const path = normalizePath(pathname);
-
   const known = Object.prototype.hasOwnProperty.call(config.pages, path);
-
   const metadata = known ? config.pages[path] : config.notFound;
-
   const indexable = known && Boolean(origin);
 
   const absolute = (value) =>
@@ -81,13 +78,9 @@ export function getSeo(config, pathname, origin = "") {
       author: config.name,
 
       robots: indexable ? "index, follow" : "noindex, follow",
-
       "twitter:card": known ? "summary_large_image" : undefined,
-
       "twitter:title": known ? metadata.title : undefined,
-
       "twitter:description": known ? metadata.description : undefined,
-
       "twitter:image": image,
     },
 

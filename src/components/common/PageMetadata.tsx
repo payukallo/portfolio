@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-
 import seo from "../../data/seo.json";
 import { getSeo } from "../../data/seo-core.mjs";
 

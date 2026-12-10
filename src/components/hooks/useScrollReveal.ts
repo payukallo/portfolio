@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 
 const REVEAL_SELECTOR = "[data-reveal]";
-
 const MOTION_SELECTOR = "[data-visible-motion]";
 
 /**
@@ -62,9 +61,7 @@ export function useScrollReveal(pathname: string) {
     );
 
     const targets = Array.from(new Set([...elements, ...motionElements]));
-
     const revealTargets = new Set(elements);
-
     const motionTargets = new Set(motionElements);
 
     let frame = 0;
@@ -118,9 +115,7 @@ export function useScrollReveal(pathname: string) {
           .height ?? 72;
 
       const viewportTop = window.scrollY + navbarHeight;
-
       const viewportBottom = window.scrollY + window.innerHeight;
-
       const activeElement = document.activeElement;
 
       // Read layout geometry before changing classes.
@@ -199,13 +194,9 @@ export function useScrollReveal(pathname: string) {
     update();
 
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-
     window.addEventListener("resize", scheduleUpdate);
-
     document.addEventListener("focusin", handleFocus);
-
     document.addEventListener("focusout", scheduleUpdate);
-
     mediaQuery.addEventListener("change", handleReducedMotion);
 
     if (typeof ResizeObserver !== "undefined") {
@@ -214,7 +205,6 @@ export function useScrollReveal(pathname: string) {
       resizeObserver.observe(document.documentElement);
 
       const main = document.getElementById("main-content");
-
       const navbar = document.querySelector(".portfolio-navbar");
 
       if (main) {
@@ -240,15 +230,10 @@ export function useScrollReveal(pathname: string) {
       resizeObserver?.disconnect();
 
       window.removeEventListener("scroll", scheduleUpdate);
-
       window.removeEventListener("resize", scheduleUpdate);
-
       document.removeEventListener("focusin", handleFocus);
-
       document.removeEventListener("focusout", scheduleUpdate);
-
       document.removeEventListener("load", scheduleUpdate, true);
-
       mediaQuery.removeEventListener("change", handleReducedMotion);
 
       elements.forEach((element) => {

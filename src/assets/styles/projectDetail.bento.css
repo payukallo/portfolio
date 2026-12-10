@@ -1,0 +1,136 @@
+/* =========================================
+   BENTO PROJECT DETAIL
+   ========================================= */
+
+.project-detail-grid.bento-detail {
+  display: grid;
+
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+
+  gap: var(--bento-gap);
+
+  align-items: start;
+}
+
+/* Shared detail card appearance */
+
+.bento-detail > .project-detail-card {
+  grid-column: span 7;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  margin: 0;
+
+  padding: var(--bento-padding);
+
+  border-radius: var(--bento-radius);
+
+  background-color: var(--bento-card-background);
+  color: var(--bento-card-text);
+
+  box-sizing: border-box;
+
+  overflow-wrap: anywhere;
+
+  transition:
+    translate 250ms ease,
+    box-shadow 250ms ease,
+    border-color 250ms ease;
+}
+
+/* Alternating asymmetric arrangement */
+
+.bento-detail > .project-detail-card:nth-child(4n + 2) {
+  grid-column: span 5;
+
+  margin-top: var(--bento-offset);
+}
+
+.bento-detail > .project-detail-card:nth-child(4n + 3) {
+  grid-column: span 5;
+}
+
+.bento-detail > .project-detail-card:nth-child(4n) {
+  grid-column: span 7;
+
+  margin-top: var(--bento-offset);
+}
+
+/* Detail typography */
+
+.bento-detail .project-detail-card h2 {
+  margin-top: 0;
+
+  line-height: 1.35;
+}
+
+.bento-detail .project-detail-card p,
+.bento-detail .project-detail-card li {
+  line-height: 1.75;
+}
+
+.bento-detail .project-detail-card ul {
+  padding-inline-start: 20px;
+}
+
+/* Full-width testing card */
+
+.bento-detail > .project-detail-card.bento-testing-card:nth-child(n) {
+  grid-column: 1 / -1;
+
+  margin-top: 0;
+}
+
+.bento-detail .bento-testing-card .portfolio-test-number {
+  overflow-wrap: normal;
+}
+
+/* Final unpaired card */
+
+.bento-detail > .project-detail-card:last-child:not(.bento-testing-card) {
+  margin-bottom: 0;
+}
+
+/* Hover interactions */
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-detail > .project-detail-card:hover {
+    transform: none;
+
+    translate: 0 var(--bento-hover-lift);
+
+    box-shadow: 0 12px 30px rgb(0 0 0 / 15%);
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+  .project-detail-grid.bento-detail {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: var(--bento-gap);
+  }
+
+  .bento-detail > .project-detail-card:nth-child(n) {
+    grid-column: 1 / -1;
+
+    margin-top: 0;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-detail > .project-detail-card {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .bento-detail > .project-detail-card:hover {
+    transform: none !important;
+    translate: none !important;
+  }
+}

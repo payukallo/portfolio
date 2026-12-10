@@ -1,23 +1,19 @@
+import "../assets/styles/projectDetail.css";
 import { AnimatedTestCounter } from "../components/common/AnimatedTestCounter";
 import { Link, useParams } from "react-router-dom";
-
+import { Container } from "../components/common/Container";
+import { SectionTitle } from "../components/common/SectionTitle";
+import { TechBadge } from "../components/common/TechBadge";
+import { ProjectThumbnail } from "../components/projects/ProjectThumbnail";
+import { ProjectGallery } from "../components/projects/ProjectGallery";
+import { getProjectBySlug } from "../data/projects";
+import { NotFoundPage } from "./NotFoundPage";
 import {
   FaArrowLeft,
   FaArrowDown,
   FaGithub,
   FaExternalLinkAlt,
 } from "react-icons/fa";
-
-import { Container } from "../components/common/Container";
-import { SectionTitle } from "../components/common/SectionTitle";
-import { TechBadge } from "../components/common/TechBadge";
-import { ProjectThumbnail } from "../components/projects/ProjectThumbnail";
-import { ProjectGallery } from "../components/projects/ProjectGallery";
-
-import { getProjectBySlug } from "../data/projects";
-import { NotFoundPage } from "./NotFoundPage";
-
-import "../assets/styles/projectDetail.css";
 
 export function ProjectDetailPage() {
   const { slug } = useParams();
