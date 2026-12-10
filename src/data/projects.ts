@@ -359,6 +359,7 @@ export const projects: Project[] = [
       "Publication Security Review",
     ],
     githubUrl: "https://github.com/payukallo/portfolio",
+    demoUrl: "https://payukallo-portfolio.vercel.app/",
     imageUrl: portfolioGallery[0].src,
     featuredImageUrl: "/images/projects/portfolio/01-home-800.webp",
     featured: true,
@@ -493,7 +494,7 @@ export const projects: Project[] = [
         id: "testing",
         title: "Testing & Quality Assurance",
         description:
-          "As of December 9, 2026, the documented portfolio verification recorded a cumulative total of 874 passed checks, including eight additional targeted checks for the Developer Portfolio self-showcase integration.",
+          "As of December 10, 2026, the documented portfolio verification recorded a cumulative total of 892 passed checks, including eight targeted self-showcase integration checks and 18 production verification checks covering HTTP routing, SEO, and browser smoke testing.",
         items: [
           "Incremental functional and integration verification.",
           "Responsive browser verification.",

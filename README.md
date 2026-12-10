@@ -2,7 +2,145 @@
 
 A responsive personal portfolio showcasing my journey as a Full Stack Developer, professional background, technical skills, and selected software development projects.
 
-## Third Project Integration
+## Production Release
+
+The Developer Portfolio has been successfully deployed
+to Vercel and verified in the production environment.
+
+- Live website: https://payukallo-portfolio.vercel.app/
+- Repository: https://github.com/payukallo/portfolio
+- Production branch: `main`
+- Hosting: Vercel Hobby
+- Framework: React, TypeScript, and Vite
+- Deployment architecture: Static frontend
+- Initial verified production commit:
+  `0989ade29a691155749b65fba5b9748c7c5e9670`
+
+### Current Project Showcase
+
+| Project             | Category               | Documented passed checks |
+| ------------------- | ---------------------- | -----------------------: |
+| CHILL Project       | Full Stack Development |                      515 |
+| To Do List          | Frontend Development   |                      140 |
+| Developer Portfolio | Frontend Development   |                      892 |
+| **Combined total**  |                        |                **1,547** |
+
+The portfolio is a self-showcase of this repository.
+Its verification results are counted once.
+
+### Production Verification
+
+| Verification group    | Passed | Failed |
+| --------------------- | -----: | -----: |
+| HTTP & Routing        |      8 |      0 |
+| Production SEO        |      5 |      0 |
+| Browser Smoke Testing |      5 |      0 |
+| **Total**             | **18** |  **0** |
+
+Production verification covered the following areas:
+
+- HTTPS and certificate validation.
+- Five public application routes.
+- HTTP 404 response for invalid routes.
+- Three permanent compatibility redirects.
+- JavaScript, CSS, and image asset availability.
+- Static page titles and descriptions.
+- Canonical URLs and social metadata.
+- SoftwareApplication structured data.
+- Production sitemap and robots.txt.
+- React application startup.
+- Client-side navigation and direct refresh.
+- Three project detail pages.
+- All 15 project gallery thumbnails.
+- Mobile rendering without horizontal overflow.
+- External link configuration.
+
+No runtime or monitored resource errors were detected
+during the production browser smoke suite.
+
+### Cumulative Verification
+
+| Metric                               |    Result |
+| ------------------------------------ | --------: |
+| Previous verified Portfolio baseline |       874 |
+| Additional production checks         |        18 |
+| Portfolio accumulated PASS           |       892 |
+| CHILL Project accumulated PASS       |       515 |
+| To Do List accumulated PASS          |       140 |
+| **Combined accumulated PASS**        | **1,547** |
+
+These figures represent cumulative documented passed
+checks, including grouped integration and verification
+checks. They are not a count of unique automated test
+cases.
+
+### Production Routes
+
+| Page                | URL                    |
+| ------------------- | ---------------------- |
+| Homepage            | `/`                    |
+| About               | `/about`               |
+| CHILL Project       | `/projects/chill`      |
+| To Do List          | `/projects/to-do-list` |
+| Developer Portfolio | `/projects/portfolio`  |
+
+The production sitemap contains five indexable URLs.
+
+- Sitemap: https://payukallo-portfolio.vercel.app/sitemap.xml
+- Robots: https://payukallo-portfolio.vercel.app/robots.txt
+
+Production canonical URLs, Open Graph metadata,
+Twitter metadata, and application structured data
+were verified against the deployed domain.
+
+### Public CV Access
+
+The CV link was verified manually in an incognito
+browser session without signing in to Google.
+
+The CV is intended to be accessible to recruiters
+without an additional access request.
+
+### Release Status
+
+| Milestone                           | Status             |
+| ----------------------------------- | ------------------ |
+| Project foundation                  | Completed          |
+| Frontend architecture               | Completed          |
+| Core implementation                 | Completed          |
+| Project showcase                    | Completed          |
+| Responsive design and accessibility | Completed          |
+| SEO and performance preparation     | Completed          |
+| Testing and quality assurance       | Completed          |
+| Visual design and documentation     | Completed          |
+| GitHub publication                  | Completed          |
+| Initial production deployment       | Completed          |
+| Initial production verification     | Completed          |
+| Final Live URL and counter update   | Configured locally |
+| Final release publication           | Pending            |
+| Final deployment verification       | Pending            |
+
+### Verification Scope and Limitations
+
+- Production verification was performed against
+  the initial published deployment.
+- The final Live Website link and 892-check counter
+  require verification after the updated deployment.
+- External link configuration was verified, but
+  general third-party service availability was not.
+- Public CV access was checked manually.
+- Mobile verification used a simulated Chromium
+  viewport of 390 x 844 pixels.
+- Technical SEO readiness does not guarantee
+  search engine indexing or rich results.
+- Previous local performance and build metrics are
+  historical measurements, not production field data.
+- Earlier application test suites were not repeated
+  during release documentation synchronization.
+
+## Third Project Integration — Historical Snapshot
+
+This section records the local integration milestone before production deployment. Its verification counts, build metrics, and publication status are historical. See Production Release for the latest project status.
 
 The Developer Portfolio is presented as the third
 software project using the existing data-driven
@@ -425,7 +563,7 @@ under the default environment configuration.
 The production deployment URL will be documented after
 deployment and verification.
 
-## Testing and Quality Assurance
+## Testing and Quality Assurance — Historical Record
 
 Verification snapshot: December 9, 2026.
 
