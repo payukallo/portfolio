@@ -17,7 +17,6 @@
 .container {
   width: 100%;
   max-width: var(--container-width);
-
   margin-inline: auto;
 }
 
@@ -28,11 +27,8 @@
 .portfolio-navbar {
   position: fixed;
   inset: 0 0 auto;
-
   z-index: var(--z-navbar, 100);
-
   width: 100%;
-
   background-color: var(--color-background);
   border-bottom: 1px solid var(--color-border);
 }
@@ -41,14 +37,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   gap: var(--space-4);
-
   width: 100%;
   max-width: var(--container-width);
-
   min-height: var(--navbar-height);
-
   margin-inline: auto;
   padding-inline: var(--container-padding);
 }
@@ -56,14 +48,10 @@
 .portfolio-brand {
   display: inline-flex;
   align-items: center;
-
   min-height: 44px;
-
   color: var(--color-text);
-
   font-size: var(--font-size-lg);
   font-weight: 700;
-
   text-decoration: none;
   white-space: nowrap;
 }
@@ -76,23 +64,17 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-
   gap: var(--space-8);
 }
 
 .portfolio-nav-link {
   display: inline-flex;
   align-items: center;
-
   min-height: 44px;
-
   color: var(--color-text);
-
   font-size: var(--font-size-base);
   font-weight: 500;
-
   text-decoration: none;
-
   transition: color var(--transition-fast);
 }
 
@@ -108,7 +90,6 @@
 .main-content {
   width: 100%;
   min-width: 0;
-
   padding-top: var(--navbar-height);
 }
 
@@ -125,11 +106,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
   width: 100%;
-
   height: auto;
-
   min-height: 85vh;
   min-height: 85dvh;
 }
@@ -141,7 +119,6 @@
 .portfolio-scroll-section {
   width: 100%;
   min-width: 0;
-
   scroll-margin-top: calc(var(--navbar-height) + 16px);
 }
 
@@ -152,15 +129,12 @@
 .featured-project-list {
   display: flex;
   flex-direction: column;
-
   gap: var(--space-8);
-
   width: 100%;
 }
 
 .featured-project-card {
   width: 100%;
-
   --color-surface: var(--featured-background);
   --color-surface-hover: #dedede;
   --color-text: var(--featured-text);
@@ -168,9 +142,7 @@
   --color-primary: var(--featured-accent);
   --color-primary-hover: #3f3f46;
   --color-border: var(--featured-border);
-
   color: var(--featured-text);
-
   background-color: var(--featured-background);
   border-color: var(--featured-border);
   border-radius: var(--radius-xl);
@@ -199,7 +171,6 @@
 
 .featured-project-card .tech-badge {
   color: var(--featured-text);
-
   background-color: var(--featured-badge);
   border-color: var(--featured-border);
 }
@@ -224,22 +195,17 @@
 .project-detail-preview .project-thumbnail {
   width: 100%;
   aspect-ratio: 4 / 3;
-
   overflow: hidden;
-
   background-color: #181a1c;
 }
 
 .featured-project-card .project-thumbnail img,
 .project-detail-preview .project-thumbnail img {
   display: block;
-
   width: 100%;
   height: 100%;
-
   object-fit: cover;
   object-position: center;
-
   transform: none;
 }
 
@@ -261,9 +227,7 @@
 
 .portfolio-section-title {
   margin-bottom: var(--space-8);
-
   color: var(--color-text);
-
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 700;
 }
@@ -271,23 +235,17 @@
 .portfolio-values-list {
   display: flex;
   flex-wrap: wrap;
-
   gap: var(--space-3);
 }
 
 .portfolio-value {
   display: inline-flex;
   align-items: center;
-
   padding: var(--space-3) var(--space-4);
-
   background-color: var(--color-surface);
-
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-
   color: var(--color-text);
-
   font-size: var(--font-size-sm);
 }
 
@@ -304,11 +262,8 @@
 ======================================== */
 
 .portfolio-footer {
-
   padding-block: var(--space-6);
-
   color: var(--color-text-secondary);
-
   font-size: var(--font-size-sm);
   text-align: center;
 }
@@ -343,15 +298,12 @@
   .portfolio-navbar-inner {
     flex-direction: column;
     justify-content: center;
-
     gap: 0;
-
     padding-block: var(--space-1);
   }
 
   .portfolio-nav-links {
     width: 100%;
-
     justify-content: center;
     gap: var(--space-6);
   }
@@ -385,7 +337,6 @@
   html {
     scroll-behavior: auto;
   }
-
   .portfolio-nav-link,
   .featured-project-card {
     transition: none;
@@ -412,9 +363,7 @@
 .portfolio-cv-link svg {
   width: 12px;
   height: 12px;
-
   flex-shrink: 0;
-
   transition: transform 200ms ease;
 }
 
@@ -441,17 +390,11 @@
 
 .portfolio-footer {
   position: relative;
-
   width: 100%;
-
   padding-block: 48px;
-
   background-color: var(--color-background);
-
   border-top: 1px solid var(--color-border);
-
   text-align: left;
-
   scroll-margin-top: calc(var(--navbar-height) + 16px);
 }
 

@@ -4,17 +4,13 @@
 
 .hero-section.fullscreen-section {
   position: relative;
-
   height: auto;
   min-height: 100vh;
   min-height: 100dvh;
-
   box-sizing: border-box;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding-top: var(--navbar-height);
   padding-bottom: 120px;
 }
@@ -25,15 +21,11 @@
 
 .hero-section .portfolio-scroll-indicator {
   position: absolute;
-
   left: 0;
   right: 0;
   bottom: 32px;
-
   width: fit-content;
-
   margin: 0 auto;
-
   z-index: 2;
 }
 

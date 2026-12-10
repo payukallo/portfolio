@@ -82,14 +82,10 @@
 
 .hero-section::before {
   content: "";
-
   position: absolute;
   inset: 0;
-
   z-index: -1;
-
   pointer-events: none;
-
   background: radial-gradient(
     ellipse at center,
     rgba(212, 212, 216, 0.055),
@@ -97,7 +93,6 @@
   );
 
   animation: portfolio-hero-glow 7s ease-in-out infinite;
-
   animation-play-state: paused;
 }
 
@@ -124,10 +119,8 @@
 
 .portfolio-hero-intro {
   color: var(--color-text-secondary);
-
   font-size: 0.8rem;
   font-weight: 500;
-
   letter-spacing: 3px;
   text-align: center;
 }
@@ -138,18 +131,12 @@
 
 .hero-role::after {
   content: "";
-
   display: inline-block;
-
   width: 2px;
   height: 0.85em;
-
   margin-left: 6px;
-
   background-color: var(--color-primary);
-
   animation: portfolio-cursor 1s step-end infinite;
-
   animation-play-state: paused;
 }
 
@@ -172,19 +159,13 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
   gap: 8px;
-
   width: fit-content;
   min-height: 44px;
-
   margin-inline: auto;
-
   color: var(--color-text-secondary);
-
   font-size: 0.65rem;
   letter-spacing: 2px;
-
   text-decoration: none;
 }
 
@@ -195,9 +176,7 @@
 .portfolio-scroll-arrow {
   color: var(--color-primary);
   font-size: 1.6rem;
-
   animation: portfolio-arrow 2s ease-in-out infinite;
-
   animation-play-state: paused;
 }
 
@@ -275,7 +254,6 @@
 ======================================== */
 
 @media (max-width: 640px) {
-
   [data-reveal] {
     --reveal-duration: 550ms;
   }
@@ -382,13 +360,11 @@
 
 .about-experiences {
   position: relative;
-
   padding-left: 32px;
 }
 
 .about-card {
   position: relative;
-
   transition:
     transform 250ms ease,
     border-color 250ms ease,
@@ -450,22 +426,16 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-
   gap: 4px;
-
   color: var(--color-primary);
 }
 
 .portfolio-architecture-track {
   position: relative;
-
   display: block;
-
   width: 2px;
   height: 40px;
-
   background-color: var(--color-primary);
-
   transform-origin: top;
 }
 
@@ -481,17 +451,12 @@
   position: absolute;
   top: 0;
   left: -3px;
-
   width: 8px;
   height: 8px;
-
   background-color: var(--color-primary);
   border-radius: 50%;
-
   box-shadow: 0 0 10px var(--color-primary);
-
   animation: portfolio-architecture-flow 1800ms linear infinite;
-
   animation-play-state: paused;
 }
 
@@ -537,11 +502,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-
   gap: 8px;
-
   padding: var(--space-5);
-
   background-color: var(--color-surface-dark);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -549,48 +511,35 @@
 
 .portfolio-test-label {
   color: var(--color-text-secondary);
-
   font-size: var(--font-size-xs);
   font-weight: 600;
-
   letter-spacing: 1.2px;
 }
 
 .portfolio-test-number {
   display: block;
-
   color: var(--color-text);
-
   font-size: clamp(2.75rem, 6vw, 4rem);
   font-weight: 700;
-
   font-variant-numeric: tabular-nums;
-
   line-height: 1.15;
 }
 
 .portfolio-test-status {
   color: var(--color-primary);
-
   font-size: var(--font-size-base);
   font-weight: 500;
 }
 
 .portfolio-counter-sr-only {
   position: absolute;
-
   width: 1px;
   height: 1px;
-
   padding: 0;
   margin: -1px;
-
   overflow: hidden;
-
   clip-path: inset(50%);
-
   white-space: nowrap;
-
   border: 0;
 }
 
@@ -601,9 +550,7 @@
 @media (hover: hover) {
   .about-card:hover {
     transform: translateX(5px);
-
     border-color: var(--color-primary);
-
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   }
 
@@ -612,7 +559,6 @@
   .project-detail-card:hover,
   .project-feature:hover {
     transform: translateY(-4px);
-
     border-color: var(--color-primary);
   }
 
@@ -624,7 +570,6 @@
   .skill-card .tech-badge:hover,
   .project-detail .tech-badge:hover {
     transform: translateY(-3px);
-
     border-color: var(--color-primary);
     color: var(--color-primary);
   }
@@ -639,7 +584,6 @@
 
   .project-detail-links .social-link:hover {
     transform: translateY(-3px);
-
     color: var(--color-primary);
     border-color: var(--color-primary);
   }

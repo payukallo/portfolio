@@ -4,9 +4,7 @@
 
 .featured-project-list.bento-projects {
   display: grid;
-
   grid-template-columns: repeat(12, minmax(0, 1fr));
-
   gap: var(--bento-gap);
   align-items: start;
 }
@@ -15,22 +13,15 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-
   gap: 20px;
-
   width: 100%;
   min-width: 0;
   min-height: 0;
-
   padding: var(--bento-padding);
-
   border-radius: var(--bento-radius);
-
   background-color: var(--bento-card-background);
   color: var(--bento-card-text);
-
   box-sizing: border-box;
-
   transition:
     translate 250ms ease,
     box-shadow 250ms ease,
@@ -43,10 +34,8 @@
   display: block;
   width: 100%;
   min-width: 0;
-
   border-radius: var(--bento-radius);
   overflow: hidden;
-
   aspect-ratio: 4 / 3;
 }
 
@@ -54,21 +43,16 @@
   width: 100%;
   height: 100%;
   min-height: 0;
-
   aspect-ratio: 4 / 3;
-
   overflow: hidden;
   border-radius: var(--bento-radius);
 }
 
 .bento-projects .bento-project-image img {
   display: block;
-
   width: 100%;
   height: 100%;
-
   object-fit: contain;
-
   transition: transform var(--bento-image-duration) ease;
 }
 
@@ -78,7 +62,6 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-
   width: 100%;
   min-width: 0;
 }
@@ -90,15 +73,11 @@
 
 .bento-projects .bento-project-title-link {
   display: flex;
-
   align-items: center;
   justify-content: space-between;
-
   gap: 12px;
-
   color: inherit;
   text-decoration: none;
-
   min-width: 0;
 }
 
@@ -109,9 +88,7 @@
 
 .bento-project-title-link svg {
   flex-shrink: 0;
-
   font-size: 0.65em;
-
   transition: transform 250ms ease;
 }
 
@@ -123,9 +100,7 @@
 .bento-projects .tech-list {
   display: flex;
   flex-wrap: wrap;
-
   gap: 8px;
-
   min-width: 0;
 }
 
@@ -135,35 +110,24 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-
   gap: 12px;
-
   padding-top: 16px;
-
   border-top: 1px solid #d1d1d1;
 }
 
 .bento-projects .bento-project-action {
   display: inline-flex;
-
   align-items: center;
   justify-content: center;
-
   gap: 8px;
-
   min-height: 44px;
   max-width: 100%;
-
   padding: 10px 14px;
-
   border: 1px solid #181a1c;
   border-radius: var(--bento-radius);
-
   font-size: 0.875rem;
   line-height: 1.4;
-
   text-decoration: none;
-
   transition:
     background-color 250ms ease,
     color 250ms ease,
